@@ -42,6 +42,8 @@ const ground = new THREE.Mesh(
   new THREE.MeshLambertMaterial({ color: CONFIG.world.groundColor })
 );
 ground.rotation.x = -Math.PI / 2;
+// Sol abaissé sous le niveau de la route : plus aucune intersection possible.
+ground.position.y = CONFIG.world.groundY; // -0.3
 ground.receiveShadow = true;
 scene.add(ground);
 

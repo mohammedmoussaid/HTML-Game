@@ -42,6 +42,7 @@ export const CONFIG = {
   // --- Monde ---
   world: {
     groundSize: 3000,
+    groundY: -0.3,           // position Y du sol vert (abaissé sous la route : anti Z-fighting)
     fogNear: 180,
     fogFar: 900,
     skyColor: 0x87b5e0,
