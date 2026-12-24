@@ -19,6 +19,7 @@ export const CONFIG = {
 
   // --- Route générée depuis une spline ---
   road: {
+    elevation: 0.08, // surélévation de toute la route au-dessus du sol (anti Z-fighting)
     width: 14,               // largeur de la chaussée (m)
     shoulderWidth: 2.5,      // accotement de chaque côté
     segmentsPerCurve: 24,    // densité de tessellation entre points de contrôle

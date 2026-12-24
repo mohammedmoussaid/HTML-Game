@@ -126,7 +126,8 @@ export class PlayerCar {
     const speedRatio = THREE.MathUtils.clamp(Math.abs(vLong) / C.maxSpeed, 0, 1);
     // braquage fort à basse vitesse, plus progressif à haute vitesse
     const steerFactor = 0.35 + 0.65 * (1 - speedRatio);
-    const turn = input.steer * C.turnSpeed * steerFactor * dt * Math.sign(vLong || 1);
+    // signe inversé : steer > 0 (D/Flèche Droite) doit tourner vers la droite
+    const turn = -input.steer * C.turnSpeed * steerFactor * dt * Math.sign(vLong || 1);
     this.heading += turn * Math.min(Math.abs(vLong) / 3, 1);
 
     // --- Adhérence latérale (dérive) ---

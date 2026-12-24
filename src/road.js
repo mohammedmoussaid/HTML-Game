@@ -34,6 +34,9 @@ export class Road {
 
     this.halfWidth = CONFIG.road.width / 2;
 
+    // Surélévation globale de la route au-dessus du sol (anti Z-fighting)
+    this.group.position.y = CONFIG.road.elevation;
+
     this._buildRoadSurface();
     this._buildShoulders();
     this._buildCenterLine();
