@@ -19,7 +19,8 @@ export const CONFIG = {
 
   // --- Route générée depuis une spline ---
   road: {
-    elevation: 0.08, // surélévation de toute la route au-dessus du sol (anti Z-fighting)
+    elevation: 0.35, // surélévation de toute la route au-dessus du sol (anti Z-fighting, marge large)
+    baseThickness: 0.35, // épaisseur du socle sous la chaussée (visible hors-piste)
     width: 14,               // largeur de la chaussée (m)
     shoulderWidth: 2.5,      // accotement de chaque côté
     segmentsPerCurve: 24,    // densité de tessellation entre points de contrôle

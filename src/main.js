@@ -14,6 +14,8 @@ import { Input } from './input.js';
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 document.body.appendChild(renderer.domElement);
 
 // --- Scène & brouillard ---
@@ -32,6 +34,7 @@ scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xfff2d8, 1.2);
 sun.position.set(120, 180, 80);
 scene.add(sun);
+sun.castShadow = true;
 
 // --- Sol (herbe) ---
 const ground = new THREE.Mesh(

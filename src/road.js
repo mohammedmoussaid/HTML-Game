@@ -34,9 +34,13 @@ export class Road {
 
     this.halfWidth = CONFIG.road.width / 2;
 
-    // Surélévation globale de la route au-dessus du sol (anti Z-fighting)
+    // Surélévation globale de la route au-dessus du sol (anti Z-fighting).
+    // Toute la géométrie est construite en Y local "0 = niveau du sol" :
+    // déplacer le groupe suffit à décoller chaussée, accotements, lignes
+    // et glissières du terrain.
     this.group.position.y = CONFIG.road.elevation;
 
+    this._buildBase();
     this._buildRoadSurface();
     this._buildShoulders();
     this._buildCenterLine();
@@ -82,7 +86,10 @@ export class Road {
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
     geo.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
-    geo.setIndex(indices);
+    // Deux faces (dessus + dessous) : le socle du plateau reste visible.
+    const rev = [];
+    for (let i = 0; i < indices.length; i += 3) rev.push(indices[i + 2], indices[i + 1], indices[i]);
+    geo.setIndex([...indices, ...rev]);
     geo.computeVertexNormals();
     return geo;
   }
@@ -93,6 +100,19 @@ export class Road {
     mesh.receiveShadow = true;
     this.group.add(mesh);
     return mesh;
+  }
+
+  // ------------------------------------------------------------
+  // Socle : ruban épais sous toute la route (chaussée + accotements).
+  // Avec la surélévation du groupe, la route devient un vrai plateau
+  // posé au-dessus du terrain : plus aucune coplanarité possible.
+  // ------------------------------------------------------------
+  _buildBase() {
+    const w = this.halfWidth + CONFIG.road.shoulderWidth;
+    const y = -CONFIG.road.baseThickness;
+    const geo = this._makeRibbon(-w - 0.4, w + 0.4, y);
+    const mat = new THREE.MeshLambertMaterial({ color: 0x5a5f52 });
+    this._addMesh(geo, mat, 'road-base');
   }
 
   // ------------------------------------------------------------
@@ -121,7 +141,7 @@ export class Road {
     const marks = new THREE.Group();
     const dashGeo = new THREE.PlaneGeometry(0.3, 3.2);
     dashGeo.rotateX(-Math.PI / 2);
-    const dashMat = new THREE.MeshBasicMaterial({ color: 0xf5f5f0 });
+    const dashMat = new THREE.MeshBasicMaterial({ color: 0xf5f5f0, depthWrite: false });
 
     const step = 8; // un marquage tous les `step` mètres environ
     const count = Math.floor(this.curve.getLength() / step);
