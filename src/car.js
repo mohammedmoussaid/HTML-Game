@@ -127,9 +127,8 @@ export class PlayerCar {
     // braquage fort à basse vitesse, plus progressif à haute vitesse
     const steerFactor = 0.35 + 0.65 * (1 - speedRatio);
     // Convention : steer < 0 = Q/A/Flèche Gauche, steer > 0 = D/Flèche Droite.
-    // heading = atan2(fwd.x, fwd.z) → tourner à GAUCHE = heading CROÎT.
-    // (Signe inversé par rapport à la version précédente qui tournait à l'envers.)
-    const turn = input.steer * C.turnSpeed * steerFactor * dt * Math.sign(vLong || 1);
+    // Le signe négatif fait que Q/Gauche tourne bien à gauche et D/Droite à droite.
+    const turn = -input.steer * C.turnSpeed * steerFactor * dt * Math.sign(vLong || 1);
     this.heading += turn * Math.min(Math.abs(vLong) / 3, 1);
 
     // --- Adhérence latérale (dérive) ---
